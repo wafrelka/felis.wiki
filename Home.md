@@ -4,10 +4,15 @@
 - とりあえず動かすことを目標にしています。
 - アーキテクチャ名の由来はネコです。
 
-## 目次
+## 資料目次
 
 - [ISA](./ISA)
 
 ## 進捗
 
-- なし
+- [コア](https://github.com/wafrelka/felis-core)
+  - まっしろ
+- コンパイラ
+  - まっしろ
+- [シミュレーター](https://github.com/ordovicia/felis-simulator)
+  - そのうち動く
