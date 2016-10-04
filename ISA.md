@@ -18,7 +18,7 @@
 |Acc|アキュムレータ (ALU 内蔵)|
 Hi, Lo|Hi = Acc[63:32], Lo = Acc[31:0]|
 |PC|プログラムカウンタ|
-|ConstX|X-bit即値|
+|ConstX|X-bit 即値|
 |X[x:y]|X のうち下位 x ～ y ビット|
 |MemX[V]|アドレス V から X ビット|
 |X_x|X を符号拡張したもの|
@@ -76,6 +76,7 @@ Hi, Lo|Hi = Acc[63:32], Lo = Acc[31:0]|
 |JAL|Addr28|Ra = PC + 8; PC = PC[31:28] OR Addr28|
 |JALR|Rd, Rs|Rd = PC + 8; PC = Rs|
 |JR|Rs|PC = Rs|
+※ Off18, Addr28 のうち下位 2bit は 00 で固定なので実際にマシンコードの中で指定するのは残りの部分だけ
 
 ### メモリ入出力 - 5個
 |ニーモニック|引数|説明|
