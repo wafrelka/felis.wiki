@@ -74,8 +74,8 @@ Hi, Lo|Hi = Acc[63:32], Lo = Acc[31:0]|
 |BLTZ|Rs, Off18|PC += Off18_s if Rs_s < 0|
 |BGEZAL|Rs, Off18|Ra = PC + 4; PC += Off18_s if Rs_s >= 0|
 |BLTZAL|Rs, Off18|Ra = PC + 4; PC += Off18_s if Rs_s < 0|
-|J|Addr28|PC = PC[31:28] OR Addr28|
-|JAL|Addr28|Ra = PC + 4; PC = PC[31:28] OR Addr28|
+|J|Addr28|PC[27:0] = Addr28|
+|JAL|Addr28|Ra = PC + 4; PC[27:0] = Addr28|
 |JALR|Rd, Rs|Rd = PC + 4; PC = Rs|
 |JR|Rs|PC = Rs|
 ※ Off18, Addr28 のうち下位 2bit は 00 で固定なので実際にマシンコードの中で指定するのは残りの部分だけ
