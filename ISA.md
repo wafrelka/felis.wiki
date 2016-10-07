@@ -34,8 +34,8 @@
 |---|---|---|
 |ADD|Rd, Rs, Rt|Rd = Rs + Rt|
 |ADDI|Rd, Rs, Const16|Rd = Rs + Const16_x|
-|LUI|Rd, Const16|Rd = Const16 << 16|
 |SUB|Rd, Rs, Rt|Rd = Rs - Rt|
+|LUI|Rd, Const16|Rd = Const16 << 16|
 
 ### ビット演算 - 13個
 |ニーモニック|引数|説明|
@@ -48,11 +48,11 @@
 |SRLV|Rd, Rs, Rt|Rd = Rs >> Rt[4:0]|
 |AND|Rd, Rs, Rt|Rd = Rs AND Rt|
 |ANDI|Rd, Rs, Const16|Rd = Rs AND Const16|
-|NOR|Rd, Rs, Rt|Rd = NOT(Rs OR Rt)|
 |OR|Rd, Rs, Rt|Rd = Rs OR Rt|
 |ORI|Rd, Rs, Const16|Rd = Rs OR Const16|
 |XOR|Rd, Rs, Rt|Rd = Rs XOR Rt|
 |XORI|Rd, Rs, Const16|Rd = Rs XOR Const16|
+|NOR|Rd, Rs, Rt|Rd = NOT (Rs OR Rt)|
 
 ### 乗除算 - 8個
 |ニーモニック|引数|説明|
@@ -78,8 +78,8 @@
 |BLTZAL|Rs, Off18|Ra = PC + 4; PC += Off18_s if Rs_s < 0|
 |J|Addr28|PC[27:0] = Addr28|
 |JAL|Addr28|Ra = PC + 4; PC[27:0] = Addr28|
-|JALR|Rd, Rs|Rd = PC + 4; PC = Rs|
 |JR|Rs|PC = Rs|
+|JALR|Rd, Rs|Rd = PC + 4; PC = Rs|
 ※ Off18, Addr28 のうち下位 2bit は 00 で固定なので実際にマシンコードの中で指定するのは残りの部分だけ
 
 ### メモリ入出力 - 5個
