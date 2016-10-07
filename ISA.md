@@ -16,10 +16,11 @@
 ### 略記
 |記法|説明|
 |---|---|
-|Rx|レジスタ|
+|Rd|destination レジスタ|
+|Rs, Rt|source レジスタ|
 |Ra|R31|
 |Acc|アキュムレータ (ALU 内蔵)|
-Hi, Lo|Hi = Acc[63:32], Lo = Acc[31:0]|
+|Hi, Lo|Hi = Acc[63:32], Lo = Acc[31:0]|
 |PC|プログラムカウンタ|
 |ConstX|X-bit 即値|
 |X[x:y]|X のうち下位 x ～ y ビット|
