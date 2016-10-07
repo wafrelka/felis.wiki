@@ -16,3 +16,5 @@
   - まっしろ
 - [シミュレーター](https://github.com/ordovicia/felis-simulator)
   - そのうち動く
+- [アセンブラ](https://github.com/syouhei2/assembla)
+  - そのうち動く
