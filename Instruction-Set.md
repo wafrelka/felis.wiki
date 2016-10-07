@@ -1,6 +1,4 @@
-## 命令セット
-
-### 略記
+## 略記
 |記法|説明|
 |---|---|
 |Rd|destination 汎用レジスタ|
@@ -19,6 +17,8 @@
 |X_s|X を signed として解釈したもの|
 |X_int|X を int として解釈したもの|
 |X_float|X を float として解釈したもの|
+
+## 一般命令
 
 ### 加減算 - 4個
 |ニーモニック|引数|説明|
@@ -81,6 +81,8 @@
 |LW|Rd, Rs, Off16|Rd = Mem32[Rs + Off16_s]|
 |SB|Rs, Rt, Off16|Mem8[Rt + Off16_s] = Rs|
 |SW|Rs, Rt, Off16|Mem32[Rt + Off16_s] = Rs|
+
+## FPU命令
 
 ### 浮動小数点演算 - 9個
 |ニーモニック|引数|説明|
