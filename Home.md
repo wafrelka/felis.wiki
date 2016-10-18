@@ -7,6 +7,7 @@
 ## 資料目次
 
 - [ISA](./ISA)
+- [呼び出し規約](./Calling-Convention)
 
 ## 進捗
 
