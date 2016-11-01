@@ -6,8 +6,6 @@
 |Fd|destination FPUレジスタ|
 |Fs, Ft|source FPUレジスタ|
 |Ra|R31|
-|Acc|アキュムレータ (ALU 内蔵)|
-|Hi, Lo|Hi = Acc[63:32], Lo = Acc[31:0]|
 |PC|プログラムカウンタ|
 |ConstX|X-bit 即値|
 |X[x:y]|X のうち下位 x ～ y ビット|
@@ -37,11 +35,8 @@
 |命令番号|ニーモニック|引数|説明|
 |---|---|---|---|
 |5|SLL|Rd, Rs, Shift5|Rd = Rs << Shift5|
-|6|SLLV|Rd, Rs, Rt|Rd = Rs << Rt[4:0]|
 |7|SRA|Rd, Rs, Shift5|Rd = Rs_x >> Shift5|
-|8|SRAV|Rd, Rs, Rt|Rd = Rs_x >> Rt[4:0]|
 |9|SRL|Rd, Rs, Shift5|Rd = Rs >> Shift5|
-|10|SRLV|Rd, Rs, Rt|Rd = Rs >> Rt[4:0]|
 |11|AND|Rd, Rs, Rt|Rd = Rs AND Rt|
 |12|ANDI|Rd, Rs, Const16|Rd = Rs AND Const16|
 |13|OR|Rd, Rs, Rt|Rd = Rs OR Rt|
@@ -53,14 +48,8 @@
 ### 乗除算 - 8個
 |命令番号|ニーモニック|引数|説明|
 |---|---|---|---|
-|18|DIV|Rs, Rt|Lo = Rs_s / Rt_s; Hi = Rs_s mod Rt_s|
-|19|DIVU|Rs, Rt|Lo = Rs_u / Rt_u; Hi = Rs_u mod Rt_u|
-|20|MULT|Rs, Rt|Acc = Rs_s * Rt_s|
-|21|MULTU|Rs, Rt|Acc = Rs_u * Rt_u|
-|22|MFHI|Rd|Rd = Hi|
-|23|MFLO|Rd|Rd = Lo|
-|24|MTHI|Rs|Hi = Rs|
-|25|MTLO|Rs|Lo = Rs|
+|18|DIV|Rd, Rs, Rt|Rd = Rs * Rt|
+|20|MULT|Rd, Rs, Rt|Rd = Rs / Rt|
 
 ### 分岐命令 - 11個
 |命令番号|ニーモニック|引数|説明|
