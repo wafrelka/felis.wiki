@@ -70,10 +70,7 @@
 ### メモリ入出力 - 5個
 |命令番号|ニーモニック|引数|説明|
 |---|---|---|---|
-|37|LB|Rd, Rs, Off16|Rd = Mem8[Rs + Off16_s]_x|
-|38|LBU|Rd, Rs, Off16|Rd = Mem8[Rs + Off16_s]|
 |39|LW|Rd, Rs, Off16|Rd = Mem32[Rs + Off16_s]|
-|40|SB|Rs, Rt, Off16|Mem8[Rt + Off16_s] = Rs|
 |41|SW|Rs, Rt, Off16|Mem32[Rt + Off16_s] = Rs|
 
 ## FPU命令
