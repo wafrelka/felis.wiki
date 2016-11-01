@@ -104,3 +104,8 @@
 |57|SWC1|Fd, Rs, Off16|Mem32[Rs + Off16_s] = Fd|
 |58|MTC1|Fd, Rs|Fd = Rs|
 |59|MFC1|Rd, Fs|Rd = Fs|
+
+## 疑似命令
+|命令番号|ニーモニック|引数|説明|
+|---|---|---|---|
+|x|MOV|Rd, Rs|Rd = Rs|
