@@ -13,8 +13,8 @@
 
 - [コア](https://github.com/wafrelka/felis-core)
   - まっしろ
-- コンパイラ
-  - まっしろ
+- [コンパイラ](https://github.com/mitaniyo/felis-compiler)
+  - これから
 - [シミュレーター](https://github.com/ordovicia/felis-simulator)
   - そのうち動く
 - [アセンブラ](https://github.com/syouhei2/assembla)
