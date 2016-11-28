@@ -22,6 +22,8 @@
 |---|---|---|---|
 |0|NOP||NOP|
 |60|HALT||停止|
+|61|IN|Rd|UART モジュールから 8 bit 受信して Rd[7:0] に格納)|
+|62|OUT|Rs|UART モジュールに Rs[7:0] を送信|
 
 ### 加減算 - 4個
 |命令番号|ニーモニック|引数|説明|
@@ -71,7 +73,9 @@
 |命令番号|ニーモニック|引数|説明|
 |---|---|---|---|
 |39|LW|Rd, Rs, Off16|Rd = Mem32[Rs + Off16_s]|
+|37|LWO|Rd, Rs, Rt|Rd = Mem32[Rs + Rt]| 
 |41|SW|Rs, Rt, Off16|Mem32[Rt + Off16_s] = Rs|
+|38|SWO|Rs, Rt, Ru|Mem32[Rt + Ru] = Rs| 
 
 ## FPU命令
 
