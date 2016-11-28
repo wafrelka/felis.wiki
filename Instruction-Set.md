@@ -92,15 +92,6 @@
 |49|CVT.W.S|Fd, Fs|Fd = int(Fs_float)|
 |50|MOV.S|Fd, Fs|Fd = Fs|
 
-### FPU分岐命令 - 5個
-|命令番号|ニーモニック|引数|説明|
-|---|---|---|---|
-|51|C.EQ.S|Fd, Fs|C1 = (Fd == Fs ? 1 : 0)|
-|52|C.LE.S|Fd, Fs|C1 = (Fd <= Fs ? 1 : 0)|
-|53|C.LT.S|Fd, Fs|C1 = (Fd < Fs ? 1 : 0)|
-|54|BC1T|Addr28|PC = Addr28 if C1 == 1|
-|55|BC1F|Addr28|PC = Addr28 if C1 == 0|
-
 ### FPUメモリ入出力 - 4個
 |命令番号|ニーモニック|引数|説明|
 |---|---|---|---|
