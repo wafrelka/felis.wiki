@@ -50,8 +50,8 @@
 ### 乗除算 - 2個
 |命令番号|ニーモニック|引数|説明|
 |---|---|---|---|
-|18|DIV|Rd, Rs, Rt|Rd = Rs_u * Rt_u|
-|20|MULT|Rd, Rs, Rt|Rd = Rs_u / Rt_u|
+|18|DIV|Rd, Rs, Rt|Rd = Rs_s / Rt_s|
+|20|MULT|Rd, Rs, Rt|Rd = Rs_s * Rt_s|
 
 ### 分岐命令 - 11個
 |命令番号|ニーモニック|引数|説明|
