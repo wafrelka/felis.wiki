@@ -6,10 +6,10 @@
 |Fd|destination FPUレジスタ|
 |Fs, Ft|source FPUレジスタ|
 |Ra|R31|
-|PC|プログラムカウンタ|
+|PC|プログラムカウンタ (下位2ビットは常に0)|
 |ConstX|X-bit 即値|
 |X[x:y]|X のうち下位 x ～ y ビット|
-|MemX[V]|アドレス V から X ビット|
+|Mem32[V]|アドレス V から 32 ビット (V の下位 2 ビットは常に 0 へ強制変換)|
 |X_x|X を符号拡張したもの|
 |X_u|X を unsigned として解釈したもの|
 |X_s|X を signed として解釈したもの|
@@ -71,10 +71,10 @@
 ### メモリ入出力 - 4個
 |命令番号|ニーモニック|引数|説明|
 |---|---|---|---|
-|39|LW|Rd, Rs, Off16|Rd = Mem32[(Rs + Off16_s) & ~3]|
-|37|LWO|Rd, Rs, Rt|Rd = Mem32[(Rs + Rt) & ~3]| 
-|41|SW|Rs, Rt, Off16|Mem32[(Rt + Off16_s) & ~3] = Rs|
-|38|SWO|Rs, Rt, Ru|Mem32[(Rt + Ru) & ~3] = Rs| 
+|39|LW|Rd, Rs, Off16|Rd = Mem32[Rs + Off16_s]|
+|37|LWO|Rd, Rs, Rt|Rd = Mem32[Rs + Rt]| 
+|41|SW|Rs, Rt, Off16|Mem32[Rt + Off16_s] = Rs|
+|38|SWO|Rs, Rt, Ru|Mem32[Rt + Ru] = Rs| 
 
 ## FPU命令
 
@@ -94,8 +94,8 @@
 ### FPUメモリ入出力 - 4個
 |命令番号|ニーモニック|引数|説明|
 |---|---|---|---|
-|56|LWC1|Fd, Rs, Off16|Fd = Mem32[(Rs + Off16_s) & ~3]|
-|57|SWC1|Fd, Rs, Off16|Mem32[(Rs + Off16_s) & ~3] = Fd|
+|56|LWC1|Fd, Rs, Off16|Fd = Mem32[Rs + Off16_s]|
+|57|SWC1|Fd, Rs, Off16|Mem32[Rs + Off16_s] = Fd|
 |58|MTC1|Fd, Rs|Fd = Rs|
 |59|MFC1|Rd, Fs|Rd = Fs|
 
