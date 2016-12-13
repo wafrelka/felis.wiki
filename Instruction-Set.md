@@ -56,18 +56,17 @@
 ### 分岐命令 - 11個
 |命令番号|ニーモニック|引数|説明|
 |---|---|---|---|
-|26|BEQ|Rs, Rt, Off18|PC += Off18_s if Rs == Rt|
-|27|BGEZ|Rs, Off18|PC += Off18_s if Rs_s >= 0|
-|28|BGTZ|Rs, Off18|PC += Off18_s if Rs_s > 0|
-|29|BLEZ|Rs, Off18|PC += Off18_s if Rs_s <= 0|
-|30|BLTZ|Rs, Off18|PC += Off18_s if Rs_s < 0|
-|31|BGEZAL|Rs, Off18|Ra = PC + 4; PC += Off18_s if Rs_s >= 0|
-|32|BLTZAL|Rs, Off18|Ra = PC + 4; PC += Off18_s if Rs_s < 0|
-|33|J|Addr28|PC[27:0] = Addr28|
-|34|JAL|Addr28|Ra = PC + 4; PC[27:0] = Addr28|
+|26|BEQ|Rs, Rt, Off16|PC += Off16_s * 4 if Rs == Rt|
+|27|BGEZ|Rs, Off16|PC += Off18_s * 4 if Rs_s >= 0|
+|28|BGTZ|Rs, Off16|PC += Off18_s * 4 if Rs_s > 0|
+|29|BLEZ|Rs, Off16|PC += Off18_s * 4 if Rs_s <= 0|
+|30|BLTZ|Rs, Off16|PC += Off18_s * 4 if Rs_s < 0|
+|31|BGEZAL|Rs, Off16|Ra = PC + 4; PC += Off18_s * 4 if Rs_s >= 0|
+|32|BLTZAL|Rs, Off16|Ra = PC + 4; PC += Off18_s * 4 if Rs_s < 0|
+|33|J|Addr26|PC[27:2] = Addr26|
+|34|JAL|Addr26|Ra = PC + 4; PC[27:2] = Addr26|
 |35|JR|Rs|PC = Rs|
 |36|JALR|Rd, Rs|Rd = PC + 4; PC = Rs|
-※ Off18, Addr28 のうち下位 2bit は 00 で固定なので実際にマシンコードの中で指定するのは残りの部分だけ
 
 ### メモリ入出力 - 4個
 |命令番号|ニーモニック|引数|説明|
