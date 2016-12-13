@@ -95,7 +95,7 @@
 |命令番号|ニーモニック|引数|説明|
 |---|---|---|---|
 |60|LWC1|Fd, Rs, Off16 (I)|Fd = Mem32[Rs + Off16_s]|
-|61|SWC1|Fd, Rs, Off16 (I)|Mem32[Rs + Off16_s] = Fd|
+|61|SWC1|Fs, Rd, Off16 (I)|Mem32[Rd + Off16_s] = Fs|
 |62|MTC1|Fd, Rs, - (I)|Fd = Rs|
 |63|MFC1|Rd, Fs, - (I)|Rd = Fs|
 
