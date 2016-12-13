@@ -72,10 +72,10 @@
 ### メモリ入出力 - 4個
 |命令番号|ニーモニック|引数|説明|
 |---|---|---|---|
-|39|LW|Rd, Rs, Off16|Rd = Mem32[Rs + Off16_s]|
-|37|LWO|Rd, Rs, Rt|Rd = Mem32[Rs + Rt]| 
-|41|SW|Rs, Rt, Off16|Mem32[Rt + Off16_s] = Rs|
-|38|SWO|Rs, Rt, Ru|Mem32[Rt + Ru] = Rs| 
+|39|LW|Rd, Rs, Off16|Rd = Mem32[(Rs + Off16_s) & ~3]|
+|37|LWO|Rd, Rs, Rt|Rd = Mem32[(Rs + Rt) & ~3]| 
+|41|SW|Rs, Rt, Off16|Mem32[(Rt + Off16_s) & ~3] = Rs|
+|38|SWO|Rs, Rt, Ru|Mem32[(Rt + Ru) & ~3] = Rs| 
 
 ## FPU命令
 
@@ -95,8 +95,8 @@
 ### FPUメモリ入出力 - 4個
 |命令番号|ニーモニック|引数|説明|
 |---|---|---|---|
-|56|LWC1|Fd, Rs, Off16|Fd = Mem32[Rs + Off16_s]|
-|57|SWC1|Fd, Rs, Off16|Mem32[Rs + Off16_s] = Fd|
+|56|LWC1|Fd, Rs, Off16|Fd = Mem32[(Rs + Off16_s) & ~3]|
+|57|SWC1|Fd, Rs, Off16|Mem32[(Rs + Off16_s) & ~3] = Fd|
 |58|MTC1|Fd, Rs|Fd = Rs|
 |59|MFC1|Rd, Fs|Rd = Fs|
 
