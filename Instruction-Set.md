@@ -20,24 +20,24 @@
 ### いろいろ - 4個
 |命令番号|ニーモニック|引数|説明|
 |---|---|---|---|
-|0|NOP|- (J)|NOP|
-|1|HALT|- (J)|停止|
-|2|IN|Rd, -, - (I)|UART モジュールから 8 bit 受信して Rd[7:0] に格納)|
-|3|OUT|-, Rs, -, (I)|UART モジュールに Rs[7:0] を送信|
+|4|NOP|- (J)|NOP|
+|5|HALT|- (J)|停止|
+|6|IN|Rd, -, - (I)|UART モジュールから 8 bit 受信して Rd[7:0] に格納)|
+|7|OUT|-, Rs, -, (I)|UART モジュールに Rs[7:0] を送信|
 
 ### 加減算 - 4個
 |命令番号|ニーモニック|引数|説明|
 |---|---|---|---|
-|4|ADD|Rd, Rs, Rt, - (R)|Rd = Rs + Rt|
-|5|ADDI|Rd, Rs, Const16 (I)|Rd = Rs + Const16_x|
-|6|SUB|Rd, Rs, Rt, - (R)|Rd = Rs - Rt|
-|7|LUI|Rd, -, Const16 (I)|Rd = Const16 << 16|
+|8|ADD|Rd, Rs, Rt, - (R)|Rd = Rs + Rt|
+|9|ADDI|Rd, Rs, Const16 (I)|Rd = Rs + Const16_x|
+|10|SUB|Rd, Rs, Rt, - (R)|Rd = Rs - Rt|
+|11|LUI|Rd, -, Const16 (I)|Rd = Const16 << 16|
 
 ### 乗除算 - 2個
 |命令番号|ニーモニック|引数|説明|
 |---|---|---|---|
-|8|DIV|Rd, Rs, Rt, - (R)|Rd = Rs_s / Rt_s|
-|9|MULT|Rd, Rs, Rt, - (R)|Rd = Rs_s * Rt_s|
+|12|DIV|Rd, Rs, Rt, - (R)|Rd = Rs_s / Rt_s|
+|13|MULT|Rd, Rs, Rt, - (R)|Rd = Rs_s * Rt_s|
 
 ### ビット演算 - 10個
 |命令番号|ニーモニック|引数|説明|
@@ -45,13 +45,13 @@
 |16|SLL|Rd, Rs, -, Shift5 (R)|Rd = Rs << Shift5|
 |17|SRA|Rd, Rs, -, Shift5 (R)|Rd = Rs_x >> Shift5|
 |18|SRL|Rd, Rs, -, Shift5 (R)|Rd = Rs >> Shift5|
-|19|AND|Rd, Rs, Rt, - (R)|Rd = Rs AND Rt|
-|20|ANDI|Rd, Rs, Const16 (I)|Rd = Rs AND Const16|
-|21|OR|Rd, Rs, Rt, - (R)|Rd = Rs OR Rt|
-|22|ORI|Rd, Rs, Const16 (I)|Rd = Rs OR Const16|
-|23|XOR|Rd, Rs, Rt, - (R)|Rd = Rs XOR Rt|
-|24|XORI|Rd, Rs, Const16 (I)|Rd = Rs XOR Const16|
-|25|NOR|Rd, Rs, Rt, - (R)|Rd = NOT (Rs OR Rt)|
+|20|AND|Rd, Rs, Rt, - (R)|Rd = Rs AND Rt|
+|21|ANDI|Rd, Rs, Const16 (I)|Rd = Rs AND Const16|
+|22|OR|Rd, Rs, Rt, - (R)|Rd = Rs OR Rt|
+|23|ORI|Rd, Rs, Const16 (I)|Rd = Rs OR Const16|
+|24|XOR|Rd, Rs, Rt, - (R)|Rd = Rs XOR Rt|
+|25|XORI|Rd, Rs, Const16 (I)|Rd = Rs XOR Const16|
+|26|NOR|Rd, Rs, Rt, - (R)|Rd = NOT (Rs OR Rt)|
 
 ### メモリ入出力 - 4個
 |命令番号|ニーモニック|引数|説明|
@@ -78,26 +78,28 @@
 
 ## FPU命令
 
+### FPUメモリ入出力 - 6個
+|命令番号|ニーモニック|引数|説明|
+|---|---|---|---|
+|48|LWC1|Fd, Rs, Off16 (I)|Fd = Mem32[Rs + Off16_s]|
+|49|LWOC1|Fd, Rs, Rt, - (R)|Fd = Mem32[Rs + Rt]| 
+|50|SWC1|Fs, Rd, Off16 (I)|Mem32[Rd + Off16_s] = Fs|
+|51|SWOC1|Fs, Rt, Ru, - (R)|Mem32[Rt + Ru] = Fs|
+|52|MTC1|Fd, Rs, - (I)|Fd = Rs|
+|53|MFC1|Rd, Fs, - (I)|Rd = Fs|
+
 ### 浮動小数点演算 - 9個
 |命令番号|ニーモニック|引数|説明|
 |---|---|---|---|
-|48|ABS.S|Fd, Fs, - (I)|Fd = abs(Fs)|
-|49|NEG.S|Fd, Fs, - (I)|Fd = -Fs|
-|50|ADD.S|Fd, Fs, Ft, - (R)|Fd = Fs + Ft|
-|51|SUB.S|Fd, Fs, Ft, - (R)|Fd = Fs - Ft|
-|52|MUL.S|Fd, Fs, Ft, - (R)|Fd = Fs * Ft|
-|53|DIV.S|Fd, Fs, Ft, - (R)|Fd = Fs / Ft|
-|54|CVT.S.W|Fd, Fs, - (I)|Fd = float(Fs_int)|
-|55|CVT.W.S|Fd, Fs, - (I)|Fd = int(Fs_float)|
-|56|MOV.S|Fd, Fs, - (I)|Fd = Fs|
-
-### FPUメモリ入出力 - 4個
-|命令番号|ニーモニック|引数|説明|
-|---|---|---|---|
-|60|LWC1|Fd, Rs, Off16 (I)|Fd = Mem32[Rs + Off16_s]|
-|61|SWC1|Fs, Rd, Off16 (I)|Mem32[Rd + Off16_s] = Fs|
-|62|MTC1|Fd, Rs, - (I)|Fd = Rs|
-|63|MFC1|Rd, Fs, - (I)|Rd = Fs|
+|54|ABS.S|Fd, Fs, - (I)|Fd = abs(Fs)|
+|55|NEG.S|Fd, Fs, - (I)|Fd = -Fs|
+|56|ADD.S|Fd, Fs, Ft, - (R)|Fd = Fs + Ft|
+|57|SUB.S|Fd, Fs, Ft, - (R)|Fd = Fs - Ft|
+|58|MUL.S|Fd, Fs, Ft, - (R)|Fd = Fs * Ft|
+|59|DIV.S|Fd, Fs, Ft, - (R)|Fd = Fs / Ft|
+|60|CVT.S.W|Fd, Fs, - (I)|Fd = float(Fs_int)|
+|61|CVT.W.S|Fd, Fs, - (I)|Fd = int(Fs_float)|
+|62|MOV.S|Fd, Fs, - (I)|Fd = Fs|
 
 ## 疑似命令
 |命令番号|ニーモニック|引数|説明|
