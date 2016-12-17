@@ -1,10 +1,8 @@
 ## 略記
 |記法|説明|
 |---|---|
-|Rd|destination 汎用レジスタ|
-|Rs, Rt|source 汎用レジスタ|
-|Fd|destination FPUレジスタ|
-|Fs, Ft|source FPUレジスタ|
+|Rx (Rs, Rt, Rd)|汎用レジスタ|
+|Fx (Fs, Ft, Fd)|FPUレジスタ|
 |Ra|R31|
 |PC|プログラムカウンタ (下位2ビットは常に0)|
 |ConstX|X-bit 即値|
