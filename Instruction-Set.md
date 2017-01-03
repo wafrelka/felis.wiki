@@ -36,6 +36,8 @@
 |---|---|---|---|
 |12|DIV|Rs, Rt, Rd, - (R)|Rd = Rs_s / Rt_s|
 |13|MULT|Rs, Rt, Rd, - (R)|Rd = Rs_s * Rt_s|
+|14|DIVI|Rs, Rt, Const16 (I)|Rt = Rs_s / Const16_s|
+|15|MULTI|Rs, Rt, Const16 (I)|Rt = Rs_s * Const16_s|
 
 ### ビット演算 - 10個
 |命令番号|ニーモニック|引数|説明|
