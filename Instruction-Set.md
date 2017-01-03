@@ -86,7 +86,7 @@
 |50|SWC1|Fs, Rt, Off16 (I)|Mem32[Rt + Off16_s] = Fs|
 |51|SWOC1|Fs, Rt, Rd, - (R)|Mem32[Rt + Rd] = Fs|
 |52|MTC1|Rs, Ft, - (I)|Ft = Rs|
-|53|MFC1|Rs, Ft, - (I)|Rt = Fs|
+|53|MFC1|Fs, Rt, - (I)|Rt = Fs|
 
 ### 浮動小数点演算 - 9個
 |命令番号|ニーモニック|引数|説明|
