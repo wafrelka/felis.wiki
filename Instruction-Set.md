@@ -100,6 +100,7 @@
 |60|CVT.S.W|Fs, Ft, - (I)|Ft = float(Fs_int)|
 |61|CVT.W.S|Fs, Ft, - (I)|Ft = int(Fs_float)|
 |62|MOV.S|Fs, Ft, - (I)|Ft = Fs|
+|63|SQRT.S|Fs, Ft, - (I)|Ft = sqrt(Fs)|
 
 ## 疑似命令
 |命令番号|ニーモニック|引数|説明|
