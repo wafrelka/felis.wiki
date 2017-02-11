@@ -74,7 +74,7 @@
 |39|J|Addr26 (J)|PC[27:2] = Addr26|
 |40|JAL|Addr26 (J)|Ra = PC + 4; PC[27:2] = Addr26|
 |41|JR|Rs, -, - (I)|PC = Rs|
-|42|JALR|Rs, Rt, - (I)|Rd = PC + 4; PC = Rs|
+|42|JALR|Rs, Rt, - (I)|Rt = PC + 4; PC = Rs|
 
 ## FPU命令
 
