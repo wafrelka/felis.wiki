@@ -17,5 +17,5 @@
   - これから
 - [シミュレーター](https://github.com/ordovicia/felis-simulator)
   - そのうち動く
-- [アセンブラ](https://github.com/syouhei2/assembla)
+- [アセンブラ](https://github.com/syouhei2/felis-assembler)
   - そのうち動く
