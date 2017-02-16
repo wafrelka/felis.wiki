@@ -97,8 +97,8 @@
 |57|SUB.S|Fs, Ft, Fd, - (R)|Fd = Fs - Ft|
 |58|MUL.S|Fs, Ft, Fd, - (R)|Fd = Fs * Ft|
 |59|DIV.S|Fs, Ft, Fd, - (R)|Fd = Fs / Ft|
-|60|CVT.S.W|Fs, Ft, - (I)|Ft = float(Fs_int)|
-|61|CVT.W.S|Fs, Ft, - (I)|Ft = int(Fs_float)|
+|60|CVT.S.W|Fs, Ft, - (I)|Ft = float(Fs_int) (最近接偶数丸め)|
+|61|CVT.W.S|Fs, Ft, - (I)|Ft = int(Fs_float) (最近接偶数丸め)|
 |62|MOV.S|Fs, Ft, - (I)|Ft = Fs|
 |63|SQRT.S|Fs, Ft, - (I)|Ft = sqrt(Fs)|
 
